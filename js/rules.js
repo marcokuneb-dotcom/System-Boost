@@ -47,7 +47,7 @@ function startLive(h,pi,target){const m=busy(h);if(m)return m;if(S.jd.on)return'
 S.live={hex:h.id,pi,start:Date.now(),target:Math.min(target,room),room};say(h,'Ddraig',boostOn(h.id)?'Trabajo en vivo dentro de tu ventana Boost: esos minutos valen doble.':`Trabajo en vivo en «${h.pairs[pi].s}». Los demás hexágonos esperan.`);return''}
 function endLive(auto){const L=S.live;if(!L)return;const h=hexById(L.hex),el=liveEl(),min=Math.max(1,Math.round(el)),now=Date.now();S.live=null;if(!h)return;
 const p=h.pairs[L.pi]||h.pairs[0],bmin=Math.min(min,boostMin(h,L.start,now)),fl=S.bbOn?1.5:1,xp=((min-bmin)+bmin*2*fl)*XP_LIVE*(divided(h)?.5:1);
-p.xs+=xp;h.last=today();logAdd(h,'vivo',min,xp,{pi:L.pi,boost:Math.round(bmin)});
+p.xs+=xp;h.last=today();logAdd(h,'vivo',min,xp,{pi:L.pi,boost:Math.round(bmin)});markWork(h,p,(min-bmin)+bmin*2);
 say(h,'Ddraig',`${bmin>0?'¡Boost! ':''}Trabajo en vivo: ${fmtMin(min)}, +${fv(xp)} XP en «${p.s}»${bmin>0?` (${Math.round(bmin)} min a ×2${S.bbOn?' ×1,5':''})`:''}.`);
 if(!auto&&el<L.target-1)say(h,'Ddraig',praise());if(auto)say(h,'Sistema','El trabajo en vivo se cerró al agotar tu batería.');afterBatt(h);toast(`+${fv(xp)} XP · ${fmtMin(min)} en vivo`)}
 function manual(h,pi,min){const m=busy(h);if(m){toast(m);return}if(S.jd.on||S.live){toast('Ya hay un reloj en vivo contando tu tiempo.');return}
@@ -57,15 +57,18 @@ const p=h.pairs[pi],xp=min*XP_MANUAL*(divided(h)?.5:1);p.xs+=xp;h.last=today();l
 say(h,'Ddraig',`Registrado sin cronómetro: ${fmtMin(min)}, +${fv(xp)} XP autodeclarado en «${p.s}». Sin Boost.`);afterBatt(h);toast(`+${fv(xp)} XP sin cronómetro`)}
 function test(h,pi,val){const bz=busy(h);if(bz){toast(bz);return}
 const p=h.pairs[pi],bo=boostOn(h.id),div=divided(h)?.5:1,t=today();let did=false,early=false,fixedAny=false;
-p.marks.filter(m=>!m.fixed).forEach(m=>{if(ddiff(m.d,t)<2){early=true;return}if(!bo&&notWorse(p,val,m.v)){m.fixed=true;fixedAny=true;h.mult=Math.min(2,+(h.mult+.1).toFixed(2));p.xv+=30*div;did=true;say(h,'Ddraig',`Marca fijada en «${p.s}»: ${fv(m.v)} ${p.u}. Tu XP permanente sube a ×${h.mult.toFixed(1)}.`)}});
+p.marks.filter(m=>!m.fixed).forEach(m=>{if(!m.ready){early=true;return}if(!bo&&notWorse(p,val,m.v)){m.fixed=true;m.fxp=30*div;fixedAny=true;h.mult=Math.min(2,+(h.mult+.1).toFixed(2));p.xv+=30*div;did=true;say(h,'Ddraig',`Marca fijada en «${p.s}»: ${fv(m.v)} ${p.u}. Tu XP permanente sube a ×${h.mult.toFixed(1)}.`)}});
 const ref=p.best??p.base;
-if(better(p,val,ref)){p.best=val;p.marks.push({v:val,d:t,fixed:false});p.xv+=40*(bo?2:1)*div;did=true;say(h,'Ddraig',`Nueva marca candidata: ${fv(val)} ${p.u}. Su barra se llena en 2 días; luego repítela en frío para fijarla.`)}
+if(better(p,val,ref)){p.best=val;p.marks.push({v:val,d:t,fixed:false,warm:bo,prog:0,xp:40*(bo?2:1)*div});p.xv+=40*(bo?2:1)*div;did=true;say(h,'Ddraig',`Nueva marca candidata: ${fv(val)} ${p.u}. Se llena sola con tu trabajo en vivo en este par (${needM(p)} min).${bo?' Como la mediste en caliente, al llenarse la mides en frío para fijarla.':''}`)}
 if(!did){p.xv+=5*div;say(h,'Sistema',`Prueba registrada: ${fv(val)} ${p.u}. No superaste ${fv(ref)}.${bo?' Para fijar una marca hay que medir en frío, fuera de la ventana Boost.':early?' Tu candidata aún no llena su barra.':' En frío es normal: es la prueba honesta.'}`)}
 if(fixedAny)burst('MARCA FIJADA','y');h.last=t;h.lastVer=t;toast(did?'Hay novedades en tus marcas':'Prueba registrada')}
+function recalcBest(p){p.best=p.marks.reduce((a,m)=>a==null||better(p,m.v,a)?m.v:a,null)}
+function editMark(h,pi,mi,v){const p=h.pairs[pi],m=p?.marks[mi];if(!m)return;const old=m.v;m.v=v;recalcBest(p);say(h,'Sistema',`Marca corregida en «${p.s}»: ${fv(old)} → ${fv(v)} ${p.u}. Editar no da ni quita XP.`);toast('Marca corregida')}
+function delMark(h,pi,mi){const p=h.pairs[pi],m=p?.marks[mi];if(!m)return;const back=(m.xp??40)+(m.fixed?(m.fxp??30):0);p.xv=Math.max(0,p.xv-back);if(m.fixed)h.mult=Math.max(1,+(h.mult-.1).toFixed(2));p.marks.splice(mi,1);recalcBest(p);say(h,'Sistema',`Marca borrada en «${p.s}»: ${fv(m.v)} ${p.u}. Se revirtió su XP${m.fixed?' y bajó tu ×permanente':''}.`);toast('Marca borrada')}
 function transfer(h,pi){const p=h.pairs[pi];if(p.tr===today()){toast('Ya registraste un Transfer hoy para este par.');return}const xp=25*(divided(h)?.5:1);p.xv+=xp;p.tr=today();h.last=today();h.lastVer=today();burst('TRANSFER','s');say(h,'Ddraig',`Transfer: enseñar es la prueba de que lo sabes. +${xp} XP verificado en «${p.s}».`);toast(`+${xp} XP verificado`)}
 function startJD(h,pi){const m=busy(h);if(m)return m;if(S.live)return'Termina primero el trabajo en vivo.';const room=S.profile.day*1.5-usedOn(today());if(room<5)return'Hoy no queda margen ni para el Juggernaut Drive.';S.jd={on:true,hex:h.id,pi,start:Date.now(),room};S.jdHist.push(today());S.boost=null;say(h,'Ddraig',`Juggernaut Drive. Todo el poder en «${h.pairs[pi].s}». El reloj corre; el cuerpo paga después.`);return''}
 function endJD(auto){const h=hexById(S.jd.hex),min=Math.max(1,Math.round(jdEl())),pi=S.jd.pi;S.jd={on:false};
-if(h){const p=h.pairs[pi]||h.pairs[0],xp=min*XP_LIVE*(divided(h)?.5:1);p.xs+=xp;h.last=today();logAdd(h,'jd',min,xp,{pi});
+if(h){const p=h.pairs[pi]||h.pairs[0],xp=min*XP_LIVE*(divided(h)?.5:1);p.xs+=xp;h.last=today();logAdd(h,'jd',min,xp,{pi});markWork(h,p,min);
 say(h,'Ddraig',`Juggernaut Drive ${auto?'apagado al llegar al límite':'terminado'}: ${fmtMin(min)}, +${fv(xp)} XP en «${p.s}».`);
 const f=.97**(min/30);actives().filter(o=>o.id!==h.id).forEach(o=>{scaleHex(o,f);say(o,'Sistema',`Daño colateral del Juggernaut Drive en «${h.goal}»: −${((1-f)*100).toFixed(1)}%.`)})}
 const cm=Math.max(60,min*2),now=Date.now();S.cool={start:now,end:now+cm*6e4};
@@ -86,3 +89,8 @@ if(arr.includes(i)){if(h.done[k+'_log']){toast('El día ya se registró; queda m
 const m=busy(h);if(m){toast(m);return}arr.push(i);justDone=`r:${h.id}:${i}`;
 if(arr.length===tasks.length&&!h.done[k+'_log']){h.done[k+'_log']=1;const min=dayDur(h,new Date()),p=h.pairs[h.routine.pi||0],xp=min*XP_MANUAL*(divided(h)?.5:1);p.xs+=xp;h.last=k;logAdd(h,'rutina',min,xp,{pi:h.routine.pi||0});
 say(h,'Ddraig',`Rutina del ${WD[new Date().getDay()]} completa: ${fmtMin(min)}, +${fv(xp)} XP en «${p.s}».`);if(batt().d>S.profile.day)say(h,'Ddraig','Con esta rutina pasaste tu límite de hoy. Mañana, descanso de verdad.');toast('Rutina del día completa')}}
+
+function markWork(h,p,eq){p.marks.filter(m=>!m.fixed&&!m.ready).forEach(m=>{m.prog=(m.prog||0)+eq;if(m.prog<needM(p))return;m.prog=needM(p);
+if(m.warm){m.ready=true;say(h,'Ddraig',`La marca ${fv(m.v)} ${p.u} de «${p.s}» se llenó con tu trabajo. Como se midió en caliente, mídela en frío para fijarla.`)}
+else{m.fixed=true;m.ready=true;m.fxp=30*(divided(h)?.5:1);h.mult=Math.min(2,+(h.mult+.1).toFixed(2));p.xv+=m.fxp;say(h,'Ddraig',`Marca fijada en «${p.s}»: ${fv(m.v)} ${p.u}. Tu trabajo en vivo la volvió experiencia ganada: XP permanente ×${h.mult.toFixed(1)}.`);burst('MARCA FIJADA','y')}})}
+function setNeed(h,pi,n){const p=h.pairs[pi];p.need=n;p.marks.filter(m=>!m.fixed&&!m.ready&&(m.prog||0)>=n).forEach(m=>{m.prog=n-1});say(h,'Sistema',`Trabajo para llenar marcas en «${p.s}»: ${n} min en vivo.`);toast('Actualizado')}

@@ -19,6 +19,8 @@ case'lstart':{const t=parseFloat(val('lv-t'));if(!(t>0)){toast('Escribe los minu
 case'lend':endLive(false);break;
 case'sess':{const m=parseFloat(val('ac-min'));if(!(m>0)){toast('Escribe los minutos.');return}S.pi=+val('ac-pair')||0;manual(h,S.pi,Math.min(240,m));break}
 case'test':{const pi=+b.dataset.pi,v=parseFloat(val('mk-v'+pi).replace(',','.'));if(isNaN(v)){toast('Escribe el valor que mediste.');return}test(h,pi,v);break}
+case'mkedit':{const p=h.pairs[+b.dataset.p],m=p.marks[+b.dataset.m],r=prompt(`Corregir marca de «${p.s}» (${p.u}):`,String(m.v));if(r===null)return;const v=parseFloat(r.replace(',','.'));if(isNaN(v)){toast('Valor no válido.');return}editMark(h,+b.dataset.p,+b.dataset.m,v);break}
+case'mkdel':{const p=h.pairs[+b.dataset.p],m=p.marks[+b.dataset.m];if(!confirm(`¿Borrar la marca ${fv(m.v)} ${p.u}? Se revierte su XP.`))return;delMark(h,+b.dataset.p,+b.dataset.m);break}
 case'trans':if(!val('tr-t')){toast('Cuenta qué enseñaste y a quién.');return}transfer(h,+val('tr-p')||0);break;
 case'jdgo':{if(!$('#jd-ok').checked){$('#jd-err').textContent='Necesitas aceptar el costo para entrar.';return}const r=startJD(h,+val('jd-p')||0);if(r){$('#jd-err').textContent=r;return}closeWin();burst('JUGGERNAUT DRIVE','r');break}
 case'jdend':endJD(false);break;
@@ -47,7 +49,7 @@ case'sync-connect':syncConnect(val('sy-tok'));return;case'sync-now':syncPull(tru
 render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(tipFor)hideTip();else if(W&&hasProfile())closeWin()}if(e.key==='Enter'&&e.target.id==='ot-t'){e.preventDefault();$('[data-act="oadd"]')?.click()}});
 document.addEventListener('input',e=>{if(/^nh-([spmubd]\d|fis)$/.test(e.target.id||''))e.target.dataset.user=1});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='sy-file'&&t.files[0])importData(t.files[0]);if(t.id==='nh-goal')fillSug(false);if(t.id==='nh-core'){t.dataset.t=1;fillSug(false)}if(/^nh-(d\d|fis)$/.test(t.id||''))t.dataset.user=1;if(t.id==='ac-pair')S.pi=+t.value;if(t.id==='rt-pi'){const h=hexById(S.sel);if(h&&h.routine){h.routine.pi=+t.value;save()}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.wait!==undefined){const h=hexById(S.sel);if(h){setNeed(h,+t.dataset.p,+t.value);save();render()}return}if(t.id==='sy-file'&&t.files[0])importData(t.files[0]);if(t.id==='nh-goal')fillSug(false);if(t.id==='nh-core'){t.dataset.t=1;fillSug(false)}if(/^nh-(d\d|fis)$/.test(t.id||''))t.dataset.user=1;if(t.id==='ac-pair')S.pi=+t.value;if(t.id==='rt-pi'){const h=hexById(S.sel);if(h&&h.routine){h.routine.pi=+t.value;save()}}});
 addEventListener('scroll',hideTip,true);
 addEventListener('hashchange',()=>{setView(location.hash.slice(1));render()});
 function render(){decay();checkPrompts();syncDay();bbCheck();['hexagonos','hoy','balance'].forEach(v=>$('#v-'+v).hidden=v!==V);

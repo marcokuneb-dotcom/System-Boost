@@ -19,7 +19,7 @@ El concepto completo y todas las reglas acordadas están en `docs/concepto.md`. 
 - Perfil: nombre, cómo lo llama Ddraig, 3 cualidades innatas, batería (horas por día y por 7 días).
 - Cada meta = un hexágono: centro = cualidad innata; 3 pares habilidad/potencial con métrica y línea base. 3 activos recomendados.
 - Trabajo **en vivo** (cronómetro): 1 XP/min, ×2 dentro de la ventana Boost (20 min tras calentar), bloquea los demás hexágonos. **Sin cronómetro**: 0,5 XP/min, nunca Boost. "Acabé" solo da reconocimiento de Ddraig, no XP.
-- Marcas: candidata al superar el mejor valor; se fija midiendo en frío tras 48 h; cada marca fijada +0,1 al XP permanente (máx ×2).
+- Marcas: candidata al superar el mejor valor; la barra se llena con trabajo en vivo (markWork en rules.js; p.need min, 60 por defecto, editable; Boost cuenta ×2); al llenarse se fija sola, salvo marcas medidas en Boost (m.warm), que piden medición en frío (m.ready). Las marcas son editables: «Editar» corrige el valor (sin dar ni quitar XP) y «×» la borra revirtiendo su XP (guardado en m.xp / m.fxp).
 - Divine Dividing: sin debilidad y amenaza con plan, el XP del hexágono vale ½.
 - Juggernaut Drive: con consentimiento, reloj hasta 150% del límite diario, daño colateral 3%/30 min, enfriamiento 2 min por min (mín. 1 h).
 - Orden del día: tareas diarias (generales o vinculadas a un hexágono) + rutina física del día.

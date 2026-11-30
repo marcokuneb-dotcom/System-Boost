@@ -4,7 +4,7 @@ if(k==='boost'&&S.boost){const r=S.boost.until-now;return[r/(S.boost.until-S.boo
 if(k==='jd'&&S.jd.on){const e=jdEl();return[e/S.jd.room,`${fmtClock(e*6e4)} de ${fmtMin(S.jd.room)}`]}
 if(k==='live'&&S.live){const e=liveEl(),t=S.live.target;return[e/t,e<=t?`${fmtClock(e*6e4)} de ${fmtMin(t)}`:`${fmtClock(e*6e4)} · +${fmtMin(e-t)} extra`]}
 if(k==='cool'&&S.cool){const r=S.cool.end-now;return[r/(S.cool.end-S.cool.start),fmtClock(r)+' para volver']}
-if(k==='mark'){const h=hexById(el.dataset.h),m=h?.pairs[+el.dataset.p]?.marks[+el.dataset.m];if(m){const st=new Date(m.d+'T00:00').getTime(),en=st+2*864e5;return now>=en?[1,'Lista: mídela en frío']:[(now-st)/(en-st),'Fijable en '+fmtDur(en-now)]}}
+if(k==='mark'){const h=hexById(el.dataset.h),pp=h?.pairs[+el.dataset.p],m=pp?.marks[+el.dataset.m];if(m){const nd=needM(pp);return m.ready?[1,'Lista: mídela en frío']:[(m.prog||0)/nd,'Faltan '+fmtMin(nd-(m.prog||0))+' en vivo']}}
 return[0,'']}
 function updLive(){document.querySelectorAll('[data-lv]').forEach(el=>{const[p,t]=lvVal(el);el.firstElementChild.style.width=Math.max(0,Math.min(1,p))*100+'%';const tt=el.parentElement.querySelector('.lvt');if(tt)tt.textContent=t});header()}
 function tick(){if(!S)return;const now=Date.now();let re=false;
@@ -55,7 +55,7 @@ if(S.live){const lh=hexById(S.live.hex);strip+=`<div class="strip k-live"><div c
 if(S.cool)strip+=`<div class="strip k-cool"><div class="hd">Enfriamiento${tipBtn('cool')}</div>${lv('cool','','Práctica bloqueada','s')}</div>`;
 if(boostOn(h.id))strip+=`<div class="strip k-boost"><div class="hd">Ventana Boost · ×2 en vivo${tipBtn('boost')}</div>${lv('boost','',S.live&&S.live.hex===h.id?'Tu trabajo en vivo cuenta doble':'Empieza un trabajo en vivo para aprovecharla','g')}<div class="acts">${S.live?'':'<button class="go" data-act="win" data-w="train">Trabajar en vivo</button>'}<button data-act="bend">Acabé</button>${tipBtn('acabe')}</div></div>`;
 const sayb=pr?`<b class="w-Ddraig">Ddraig te pregunta</b><p>${pr.type==='m'?'Dominaste una habilidad. ¿Puedes dar más que esto?':'¿Sigue valiendo la pena esta meta?'}</p>`:last?`<b class="w-${esc(last.who)}">${esc(last.who)}</b><p>${esc(last.t)}</p>`:'<b class="w-Ddraig">Ddraig</b><p>Aún no hay mensajes en este hexágono.</p>';
-const ready=h.pairs.reduce((a,p)=>a+p.marks.filter(m=>!m.fixed&&ddiff(m.d,today())>=2).length,0),fixed=h.pairs.reduce((a,p)=>a+p.marks.filter(m=>m.fixed).length,0);
+const ready=h.pairs.reduce((a,p)=>a+p.marks.filter(m=>!m.fixed&&m.ready).length,0),fixed=h.pairs.reduce((a,p)=>a+p.marks.filter(m=>m.fixed).length,0);
 const rt=h.kind==='fisico'?dayTasks(h,new Date()):[];
 const T=[['train','Entrenar',S.live&&S.live.hex===h.id?'Trabajo en vivo':boostOn(h.id)?'Ventana Boost activa':rt.length?`Rutina hoy · ${routineDone(h)?'completa':doneOf(h,today()).length+'/'+rt.length}`:'En vivo o sin cronómetro',''],['marks','Marcas',`${fixed} fijada${fixed===1?'':'s'}${ready?` · ${ready} lista${ready>1?'s':''}`:''}`,ready?'g':''],['limits','Límites',divided(h)?'Tu XP vale la mitad':'Reconocidos, con plan',divided(h)?'r':''],['ddraig','Ddraig',pr?'Te hace una pregunta':'Mensajes de este hexágono',pr?'y':'']];
 const sw=lastSideId!==S.sel;lastSideId=S.sel;

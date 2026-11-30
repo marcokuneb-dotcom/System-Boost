@@ -36,3 +36,4 @@ s.sel='h1';return s}
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}return d&&d.v===4?d:sample()}
 let lastJ=null;
 function save(){let ch=false;try{const {upd,...r}=S,j=JSON.stringify(r);if(j!==lastJ){if(lastJ!==null){S.upd=Date.now();ch=true}lastJ=j}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ch&&typeof syncPush==='function')syncPush()}
+const needM=p=>Math.max(15,p.need||60);

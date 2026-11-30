@@ -50,7 +50,8 @@ Síntesis de la investigación sobre la Boosted Gear y la ciencia del aprendizaj
 
 ### 3.6 Boost (XP2 momentáneo) y marcas (XP2 permanente)
 - **Calentamiento:** 2 rondas fáciles abren una **ventana Boost de 20 minutos** con barra en vivo. Los minutos en vivo dentro de la ventana valen ×2, solo en ese hexágono. "Acabé" la cierra antes.
-- **Prueba de control:** superar el mejor valor deja una **marca candidata**, con barra en vivo de 48 horas. Al llenarse, si se iguala o supera **en frío** (fuera de la ventana Boost), se fija.
+- **Prueba de control:** superar el mejor valor deja una **marca candidata**, con una barra que **se llena sola con tu trabajo en vivo** en ese par (60 min por defecto, editable; los minutos en Boost cuentan doble; no depende del tiempo). Al llenarse queda **fijada** como experiencia ganada (+0,1 al XP permanente). Si la marca se midió en caliente (dentro de Boost), al llenarse hay que **medirla en frío** para fijarla.
+- **Marcas editables:** cada marca (candidata o fijada) tiene «Editar», que corrige el valor sin dar ni quitar XP, y «×», que la borra y revierte el XP que dio (y baja el ×permanente si estaba fijada).
 - **XP permanente:** +0,1 por marca fijada, hasta ×2.
 
 ### 3.7 Verificación

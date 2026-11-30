@@ -1,5 +1,5 @@
 /* Sistema BOOST · Service worker: funciona sin conexión. Sube CACHE en cada cambio de archivos. */
-const CACHE='boost-v2';
+const CACHE='boost-v3';
 const FILES=['./','index.html','manifest.json','css/base.css','css/animations.css',
 'js/utils.js','js/config.js','js/state.js','js/rules.js','js/anim.js','js/views.js','js/windows.js','js/sync.js','js/app.js',
 'assets/logo.svg','assets/icon-192.png','assets/icon-512.png','assets/apple-touch-icon.png','assets/maskable-512.png'];

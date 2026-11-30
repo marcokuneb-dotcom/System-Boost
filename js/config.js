@@ -16,7 +16,7 @@ acabe:'Si terminas antes de lo previsto, pulsa Acabé. Ddraig lo reconoce, pero 
 boost:'Haz 2 rondas fáciles del tema. Se abre una ventana Boost de 20 minutos: el trabajo en vivo de este hexágono vale ×2 y tus pruebas valen doble. Para fijar una marca, en cambio, hay que medir en frío.',
 jd:'Modo foco, solo con tu consentimiento. Un reloj corre en vivo hasta el 150% de tu límite diario y se apaga solo. Al terminar se registran los minutos, tus otros hexágonos pierden 3% por cada 30 minutos y empieza el enfriamiento. Resta al Balance Breaker.',
 cool:'Enfriamiento: 2 minutos por cada minuto en Juggernaut Drive, mínimo 1 hora. La práctica queda bloqueada. Desconéctate de verdad.',
-marcas:'Prueba de control: mides la métrica del par. Si superas tu mejor valor queda una marca candidata. Pasados 2 días, si la igualas o superas en frío, se fija y tu XP permanente sube +0,1 hasta ×2.',
+marcas:'Prueba de control: mides la métrica del par. Si superas tu mejor valor queda una marca candidata. Su barra se llena sola con tu trabajo en vivo en ese par (el Boost cuenta doble). Al llenarse se fija y tu XP permanente sube +0,1 hasta ×2. Si la mediste en caliente (en Boost), al llenarse debes medirla en frío para fijarla.',
 xpperm:'Multiplica tu XP verificado en este hexágono. Sube +0,1 por cada marca fijada, hasta ×2. Es el Boost permanente que se gana con constancia.',
 transfer:'Explicar o enseñar a alguien lo que aprendiste. Cuenta como XP verificado, una vez al día por par.',
 dividing:'Mientras este hexágono no tenga al menos una debilidad y una amenaza, todas con plan "si pasa X, entonces Y", su XP vale la mitad. Si una ocurre: −5% con plan, −15% sin plan. Solo afecta a este hexágono.',
