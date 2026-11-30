@@ -1,0 +1,42 @@
+/* Sistema BOOST · Configuración: días, prioridades, valores de XP, textos de ayuda (TIPS), plantillas de sugerencias. */
+const WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MO=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const LV=[0,60,150,300,500,800];
+const PRIO={urgente:{n:'Urgente',o:0,g:2,r:.96},vital:{n:'Vital',o:1,g:4,r:.975},basico:{n:'Básico',o:2,g:5,r:.97}};
+const XP_LIVE=1,XP_MANUAL=.5,BB_GOAL=85;
+const MODES={vivo:'En vivo',manual:'Sin cronómetro',rutina:'Rutina',jd:'Juggernaut',orden:'Orden'};
+const PRAISE=['¡Impresionante! Este joven avanza más rápido que mis expectativas.','Terminaste antes de lo que esperaba. Así se despierta un dragón.','Más rápido de lo previsto. Sigue así, compañero.'];
+const ICONS={train:'<path d="M6 14l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',marks:'<path d="M12 3l7 9-7 9-7-9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',limits:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',ddraig:'<path d="M3 12c3-5 15-5 18 0-3 5-15 5-18 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 8.5c1 1 1 6 0 7-1-1-1-6 0-7z" fill="currentColor"/>'};
+const TIPS={sync:'Crea un token en github.com/settings/tokens (classic) marcando solo el permiso "gist". Tus datos se guardan en un Gist privado y el token queda solo en este dispositivo. Pega el mismo token en PC y celular. Exportar/Importar es tu copia de seguridad.',
+bateria:'Tus horas máximas al día y en 7 días, compartidas entre todos tus hexágonos. El trabajo en vivo, el registrado sin cronómetro y la rutina gastan batería. Al llegar al límite la práctica se detiene, salvo en Juggernaut Drive.',
+hex:'El centro es tu cualidad innata. Las esquinas alternan habilidad (sale de tu cualidad) y potencial (sale de tu meta). La esquina de habilidad usa todo tu XP; la de potencial, solo el verificado. Toca el centro para ver detalles.',
+vivo:'Con cronómetro. Vale 1 XP por minuto. Si cae dentro de tu ventana Boost, esos minutos valen ×2 automáticamente. Mientras corre, los demás hexágonos no avanzan.',
+manual:'Sin cronómetro: registras algo que ya hiciste. Vale 0,5 XP por minuto, es autodeclarado y nunca recibe Boost. Así nunca se confunde con el trabajo medido.',
+acabe:'Si terminas antes de lo previsto, pulsa Acabé. Ddraig lo reconoce, pero tu progreso no cambia: el XP sale de los minutos reales.',
+boost:'Haz 2 rondas fáciles del tema. Se abre una ventana Boost de 20 minutos: el trabajo en vivo de este hexágono vale ×2 y tus pruebas valen doble. Para fijar una marca, en cambio, hay que medir en frío.',
+jd:'Modo foco, solo con tu consentimiento. Un reloj corre en vivo hasta el 150% de tu límite diario y se apaga solo. Al terminar se registran los minutos, tus otros hexágonos pierden 3% por cada 30 minutos y empieza el enfriamiento. Resta al Balance Breaker.',
+cool:'Enfriamiento: 2 minutos por cada minuto en Juggernaut Drive, mínimo 1 hora. La práctica queda bloqueada. Desconéctate de verdad.',
+marcas:'Prueba de control: mides la métrica del par. Si superas tu mejor valor queda una marca candidata. Pasados 2 días, si la igualas o superas en frío, se fija y tu XP permanente sube +0,1 hasta ×2.',
+xpperm:'Multiplica tu XP verificado en este hexágono. Sube +0,1 por cada marca fijada, hasta ×2. Es el Boost permanente que se gana con constancia.',
+transfer:'Explicar o enseñar a alguien lo que aprendiste. Cuenta como XP verificado, una vez al día por par.',
+dividing:'Mientras este hexágono no tenga al menos una debilidad y una amenaza, todas con plan "si pasa X, entonces Y", su XP vale la mitad. Si una ocurre: −5% con plan, −15% sin plan. Solo afecta a este hexágono.',
+ddraig:'Ddraig y Albion hablan solo de este hexágono. Ddraig te pregunta si sigues cuando dominas una habilidad o cuando pasan 7 días sin avance.',
+detalles:'Motivación, centro, prioridad y cuánto falta para que este hexágono empiece a perder avance.',
+decay:'Tras unos días sin práctica (urgente 2, vital 4, básico 5, más tu nivel máximo) el hexágono pierde avance cada día. Un repaso corto lo detiene.',
+prio:'Urgente: decae antes y es el primer candidato al Juggernaut Drive. Vital: decae más lento. Básico: pide solo mantenimiento.',
+rutina:'Escribe tu rutina por días y Ddraig la acopla a tu calendario. Cada día aparece en tu Orden del día; al marcar todos los ejercicios se registran los minutos (sin cronómetro) en tu batería y como XP del par que elijas.',
+formato:'Una línea por día: "Lunes: Sentadilla 4x10 35kg, Flexiones 4x12, Plancha 3x40s (60 min)". Las series (4x10), la carga (kg) y la duración entre paréntesis son opcionales.',
+orden:'Tus tareas diarias: aprender también es orden. Cada tarea cuenta para tu Balance Breaker. Si la vinculas a un hexágono, también le da un poco de XP y lo mantiene vivo. Un día con todo completo queda marcado en verde.',
+registro:'Todo lo que contó hoy, con su etiqueta: En vivo (con cronómetro), Sin cronómetro (autodeclarado), Rutina, Juggernaut y Orden. Así siempre sabes de dónde salió cada punto.',
+bb:'Balance Breaker es el control ordenado de todo. Se mide con los últimos 7 días: orden diario, respeto de tu batería, hexágonos cuidados, trabajo verificado y límites reconocidos. Al llegar a 85 se activa: tu trabajo en vivo dentro de la ventana Boost vale ×1,5 extra y tu hexágono se cubre con la armadura. Si el orden baja, se apaga.',
+perfil:'Tu nombre y cómo quieres que Ddraig te llame. Tus 3 cualidades innatas son tu Sacred Gear: cada hexágono usa una como centro. Las horas máximas forman tu batería.',
+nuevo:'Cada meta despierta un hexágono. Las habilidades salen de tu cualidad y los potenciales de tu meta. La métrica y su valor inicial son tu línea base. Se recomiendan 3 hexágonos activos.'};
+const QS={respo:['Rutina constante','Registro de avances','Planificar la semana'],socia:['Pedir feedback','Practicar con otros','Explicar a alguien'],intel:['Analizar errores','Estudiar la teoría','Detectar patrones'],valie:['Retos fuera de tu zona','Mostrar tu trabajo','Probar sin miedo a fallar'],curio:['Experimentar variantes','Investigar referentes','Probar y ajustar'],creat:['Crear versiones propias','Combinar estilos','Bocetar ideas'],disci:['Práctica diaria corta','Repeticiones técnicas','Cumplir el calendario'],pacie:['Practicar lento y limpio','Repetir lo básico','Corregir con calma'],organ:['Ordenar el material','Checklist por sesión','Metas semanales']};
+const CAT=[
+{k:/cocin|recet|chef/,q:['curio','creat','pacie'],pot:['Sazonar con criterio','Dominar cocciones','Planificar menús'],met:[['Recetas logradas','recetas',1],['Tiempo de preparación','min',-1],['Nota de sabor (1-10)','pts',1]]},
+{k:/guitar|music|piano|canto|cantar|bateria|ukelel/,q:['disci','pacie','respo'],pot:['Tocar más limpio','Más velocidad','Repertorio propio'],met:[['Pasaje limpio a tempo','BPM',1],['Cambios de acorde por minuto','cambios',1],['Canciones completas','canciones',1]]},
+{k:/negoci|venta|vender|empren|marketing|client/,q:['socia','valie','intel'],pot:['Publicidad persuasiva','Más contactos','Cerrar más ventas'],met:[['Clientes contactados por semana','clientes',1],['Cotizaciones enviadas','cotiz.',1],['Ventas cerradas','ventas',1]]},
+{k:/fisic|muscul|gym|gimnas|fuerza|correr|pesas|cuerpo|deport|futbol|natacion|box|calistenia|crossfit/,fis:true,q:['respo','disci','valie'],pot:['Más fuerza','Progresión de carga','Mejor recuperación'],met:[['Flexiones seguidas','reps',1],['Carga en sentadilla','kg',1],['Horas de sueño','h',1]]},
+{k:/disen|dibuj|ilustr|3d|video|edici|corel/,q:['creat','curio','pacie'],pot:['Mejor composición','Dominio del software','Portafolio propio'],met:[['Piezas terminadas','piezas',1],['Tiempo por pieza','min',-1],['Nota de rúbrica (1-10)','pts',1]]},
+{k:/program|codig|web|app/,q:['intel','curio','respo'],pot:['Resolver más rápido','Código más limpio','Proyectos reales'],met:[['Ejercicios resueltos','ejerc.',1],['Tiempo por ejercicio','min',-1],['Proyectos publicados','proy.',1]]},
+{k:/ingl|idioma|franc|japon|portug|alem/,q:['socia','curio','disci'],pot:['Entender al oír','Hablar con fluidez','Vocabulario amplio'],met:[['Palabras retenidas','palabras',1],['Minutos de conversación','min',1],['Errores por texto','errores',-1]]}];

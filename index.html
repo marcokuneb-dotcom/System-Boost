@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema BOOST</title>
+<meta name="theme-color" content="#0e090b">
+<meta name="description" content="Programa personal de mejora de habilidades.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BOOST">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="brand"><span class="gem"></span><span><span class="bt">Sistema </span>BOOST</span></div>
+<nav class="nav" aria-label="Pantallas"><button data-act="view" data-v="hexagonos">Hexágonos</button><button data-act="view" data-v="hoy">Hoy</button><button data-act="view" data-v="balance">Balance</button></nav>
+<button class="pill" data-tip="bateria" aria-label="Batería"><span id="bp">—</span><span class="mini"><i id="bm"></i></span></button>
+<button class="pill bb" id="bbp" data-act="view" data-v="balance">BB —</button>
+<button class="round" id="avb" data-act="win" data-w="profile" aria-label="Perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<main>
+<p class="small" id="smp"></p>
+<section class="view" id="v-hexagonos"><div class="tabs" id="tabs"></div>
+<div class="home"><div class="fig" id="fig"><svg id="hx" role="img" aria-label="Hexágono de habilidades y potencial"></svg><div id="hxl"></div><div class="figkey"><span><i style="background:#ff5a76"></i>Habilidad</span><span><i style="border:2px solid #f2c24f"></i>Potencial</span><span><i style="background:#35dca0;border-radius:2px;transform:rotate(45deg)"></i>Marca fijada</span><span class="sm" id="smk"></span></div></div><div class="side" id="side"></div></div></section>
+<section class="view" id="v-hoy" hidden></section>
+<section class="view" id="v-balance" hidden></section>
+</main>
+<nav class="bnav" aria-label="Pantallas">
+<button data-act="view" data-v="hexagonos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Hexágonos</button>
+<button data-act="view" data-v="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hoy</button>
+<button data-act="view" data-v="balance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Balance</button>
+</nav>
+<div class="win" id="win" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="tip" hidden role="tooltip"></div>
+<div id="toast" hidden role="status"></div>
+<!-- Scripts clásicos (no módulos) para que funcione con doble clic, sin servidor. El orden importa. -->
+<script src="js/utils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/views.js"></script>
+<script src="js/windows.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/app.js"></script>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+</body>
+</html>
